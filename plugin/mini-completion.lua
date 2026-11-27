@@ -38,11 +38,11 @@ vim.api.nvim_create_autocmd("InsertCharPre", {
 			return
 		end
 
-		-- Avoid duplicate `/`
+		-- Don't suggest for `//`
 		local line, cur = vim.api.nvim_get_current_line(), vim.api.nvim_win_get_cursor(0)
 		local prev_char = line:sub(cur[2], cur[2])
 		if prev_char == "/" then
-			vim.v.char = ""
+			return
 		end
 
 		-- Force path completion
